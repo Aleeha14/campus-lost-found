@@ -1,80 +1,70 @@
 # Campus Lost & Found
 
-## Project Information
-- **Student Name:** Aleeha Abrar
-- **Student ID:** [Enter your Student ID]
+## Student Information
+- **Name:** Aleeha Abrar
+- **Student ID:** F24605151 
 - **Course:** CS470 – Cloud Computing
 - **University:** NUTECH
 
 ## Project Description
-Campus Lost & Found is a cloud-based web application that helps university students report, view, and search for lost and found items.
+A Flask-based web application for reporting and searching lost and found items on campus.
 
-## Technologies Used
+## Technologies
 - Python Flask
 - HTML/CSS
 - AWS EC2
 - AWS RDS (MySQL)
 - Docker
-- AWS IAM
 
-## Main Features
-- Report lost items.
-- Report found items.
-- View submitted item records.
-- Search items by name or category.
-- Store item information in a MySQL database.
-
-## How to Run the Project
+## How to Run
 
 ### 1. Clone the repository
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone YOUR_GITHUB_REPOSITORY_URL
 cd campus-lost-found
 ```
 
-### 2. Install dependencies
+### 2. Create virtual environment
 ```bash
 python3 -m venv venv
 source venv/bin/activate
+```
+
+### 3. Install dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure database
-Create a `.env` file with your database credentials:
+### 4. Configure database
+Create a `.env` file in the project folder:
 
 ```env
-DB_HOST=your-rds-endpoint
-DB_USER=your-database-user
-DB_PASSWORD=your-database-password
-DB_NAME=your-database-name
+DB_HOST= campus-lost-found-db. cxge8gg26ri4.ap-southeast-2.rds.
+DB_USER= campusadmin
+DB_PASSWORD= campus-2027lost
+DB_NAME= lostfound
 ```
 
-Do not upload the `.env` file to GitHub.
+Do not upload `.env` to GitHub.
 
-### 4. Build Docker image
+### 5. Build Docker image
 ```bash
 sudo docker build -t campus-lost-found .
 ```
 
-### 5. Run the application
+### 6. Run Docker container
 ```bash
-sudo docker run -d \
---name campus-lost-found \
---env-file .env \
--p 5000:5000 \
-campus-lost-found
+sudo docker run -d --name campus-lost-found --env-file .env -p 5000:5000 campus-lost-found
 ```
 
-### 6. Open the application
-Visit `http://YOUR_PUBLIC_IP:5000` in your browser.
+### 7. Open application
+```text
+http://3.107.98.23:5000/
+```
 
-## Cloud Architecture
-- AWS EC2 hosts the application.
-- Docker runs the Flask application.
-- AWS RDS MySQL stores item records.
-- IAM manages AWS access and permissions.
-
-## Security
-- Environment variables protect database credentials.
-- Security groups control network traffic.
-- IAM permissions follow the least-privilege principle.
+## Project Files
+- `app.py` – Flask application
+- `Dockerfile` – Docker configuration
+- `requirements.txt` – Python dependencies
+- `templates/` – HTML templates
+- `.gitignore` – Excludes unnecessary and sensitive files
