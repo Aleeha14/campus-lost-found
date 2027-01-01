@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Lost & Found</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+        h1 { color: #17365d; }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        a, button {
+            background: #17365d;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input {
+            padding: 11px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .item {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px #ddd;
+        }
+        .lost { color: #c0392b; font-weight: bold; }
+        .found { color: #218838; font-weight: bold; }
+        .message { color: green; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="top">
+        <h1>Campus Lost & Found</h1>
+        <a href="/report">+ Report Item</a>
+    </div>
+
+    <p>Find lost belongings or help someone recover their item.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="GET" action="/">
+        <input type="text" name="search"
+               placeholder="Search by item name or category"
+               value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Recent Reports</h2>
+
+    {% for item in items %}
+        <div class="item">
+            <h3>{{ item.title }}</h3>
+            <p><b>Category:</b> {{ item.category }}</p>
+            <p><b>Description:</b> {{ item.description }}</p>
+            <p>
+                <b>Status:</b>
+                <span class="{{ 'lost' if item.item_type == 'Lost' else 'found' }}">
+                    {{ item.item_type }}
+                </span>
+            </p>
+            <p><b>Location:</b> {{ item.location }}</p>
+            <p><b>Contact:</b> {{ item.contact }}</p>
+            <small>{{ item.created_at }}</small>
+        </div>
+    {% else %}
+        <p>No items reported yet. Be the first to report one!</p>
+    {% endfor %}
+
+</div>
+</body>
+</html>
