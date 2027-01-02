@@ -6,6 +6,7 @@
   2. Taba Asghar - F24605134
   3. Uzma Batool - F24605183 
 - **Course:** CS470 – Cloud Computing
+- **Submitted to:** Lec. Zahida Kausar
 - **University:** NUTECH
 
 ## Project Description
