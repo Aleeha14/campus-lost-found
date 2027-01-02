@@ -23,7 +23,7 @@ A Flask-based web application for reporting and searching lost and found items o
 
 ### 1. Clone the repository
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Aleeha14/campus-lost-found.git
 cd campus-lost-found
 ```
 
