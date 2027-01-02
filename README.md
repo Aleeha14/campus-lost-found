@@ -1,8 +1,10 @@
 # Campus Lost & Found
 
 ## Student Information
-- **Name:** Aleeha Abrar
-- **Student ID:** F24605151 
+- **Group Members:**
+  1. Aleeha Abrar - F24605151
+  2. Taba Asghar - F24605134
+  3. Uzma Batool - F24605183 
 - **Course:** CS470 – Cloud Computing
 - **University:** NUTECH
 
